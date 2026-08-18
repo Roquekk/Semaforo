@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Semáforo com Imagens</title>
+
+  <style>
+
+    body {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      background: #222;
+      margin: 0;
+    }
+
+    .semaforo {
+      width: 140px;
+      background: #333;
+      padding: 20px;
+      border-radius: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+      align-items: center;
+    }
+
+    .luz {
+      width: 80px;
+      opacity: 0.2;
+      transition: 0.4s ease;
+    }
+
+    .luz.ativo {
+      opacity: 1;
+      transform: scale(1.05);
+    }
+  </style>
+
+</head>
+
+<body>
+
+  <div class="semaforo">
+    <img src="./vermelho.svg" class="luz" id="vermelho" alt="Vermelho">
+    <img src="./amarelo.svg" class="luz" id="amarelo" alt="Amarelo">
+    <img src="./verde.svg" class="luz" id="verde" alt="Verde">
+  </div>
+
+  <script>
+
+    const sequenciaSemaforo = [
+      { id: "vermelho", tempo: 6000 },
+      { id: "amarelo", tempo: 3000 },
+      { id: "verde", tempo: 6000 }
+    ];
+
+    let indexAtual = 0;
+
+    function executarSemaforo() {
+      sequenciaSemaforo.forEach(item => {
+        const elemento = document.getElementById(item.id);
+        if (elemento) {
+          elemento.classList.remove("ativo");
+        }
+      });
+
+      const luzAtual = sequenciaSemaforo[indexAtual];
+      const elementoAtual = document.getElementById(luzAtual.id);
+
+      if (elementoAtual) {
+        elementoAtual.classList.add("ativo");
+      }
+
+      indexAtual = (indexAtual + 1) % sequenciaSemaforo.length;
+
+      setTimeout(executarSemaforo, luzAtual.tempo);
+    }
+
+    executarSemaforo();
+
+  </script>
+
+</body>
+
+</html>
